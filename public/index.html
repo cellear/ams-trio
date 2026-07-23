@@ -13,11 +13,11 @@
         <span class="brand-title">Trio</span>
       </div>
       <div class="brand-sub">Talk to your colleagues — each runs in its own thread</div>
+      <div id="auth" class="auth checking">checking Claude login…</div>
+      <button id="setup-btn" class="setup-btn" type="button">⚙ Setup</button>
     </header>
 
-    <main id="panels" class="panels">
-      <!-- panels injected by app.js -->
-    </main>
+    <main id="panels" class="panels"></main>
 
     <template id="panel-template">
       <section class="panel">
@@ -28,18 +28,73 @@
           <figcaption>
             <span class="nameplate-name"></span>
             <span class="nameplate-role"></span>
+            <button class="cli-btn" type="button" title="Connect with CLI">⌘ CLI</button>
           </figcaption>
         </figure>
         <form class="composer">
-          <input
-            class="composer-input"
-            type="text"
-            autocomplete="off"
-            placeholder="Message…"
-          />
+          <textarea class="composer-input" rows="3" autocomplete="off" placeholder="Message…  (Enter to send · Shift+Enter for a new line)"></textarea>
           <button class="composer-send" type="submit">Send</button>
         </form>
       </section>
+    </template>
+
+    <!-- Setup / control panel (doubles as first-run wizard) -->
+    <div id="setup-overlay" class="overlay hidden">
+      <div class="setup-card">
+        <div class="setup-head">
+          <h2 id="setup-title">Set up your team</h2>
+          <button id="setup-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+        </div>
+        <p id="setup-intro" class="setup-intro"></p>
+
+        <div class="setup-section">
+          <label class="field">
+            <span>Working directory (projectRoot)</span>
+            <input id="cfg-projectroot" type="text" />
+            <small id="cfg-projectroot-note" class="hint"></small>
+          </label>
+          <label class="field">
+            <span>Permission mode</span>
+            <select id="cfg-permission">
+              <option value="plan">plan — read-only, no edits</option>
+              <option value="acceptEdits">acceptEdits — auto-accept edits</option>
+              <option value="default">default</option>
+              <option value="bypassPermissions">bypassPermissions</option>
+              <option value="dontAsk">dontAsk</option>
+              <option value="auto">auto</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="setup-section">
+          <div class="setup-section-head">
+            <h3>Team</h3>
+            <button id="add-avatar" class="ghost-btn" type="button">+ Add member</button>
+          </div>
+          <div id="avatar-rows"></div>
+        </div>
+
+        <div id="setup-error" class="setup-error hidden"></div>
+
+        <div class="setup-foot">
+          <button id="setup-cancel" class="ghost-btn" type="button">Cancel</button>
+          <button id="setup-save" class="primary-btn" type="button">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <template id="avatar-row-template">
+      <div class="avatar-row">
+        <img class="row-thumb" alt="" />
+        <div class="row-fields">
+          <input class="row-name" type="text" placeholder="Name" />
+          <select class="row-role"></select>
+          <select class="row-model"></select>
+          <select class="row-avatar"></select>
+          <input class="row-accent" type="color" />
+          <button class="row-remove icon-btn" type="button" aria-label="Remove">✕</button>
+        </div>
+      </div>
     </template>
 
     <script src="app.js" type="module"></script>

@@ -1,0 +1,8 @@
+{
+  "_comment": "Role library. Each avatar in config.json picks a role by key. 'title' is the display label; 'model' is the default model for that role (an avatar may override it); 'defaultAvatar' is a suggested image from assets/avatars/. Persona behavior for each role lives in roles/<key>.md.",
+  "librarian":  { "title": "Librarian",   "model": "claude-opus-4-8",   "defaultAvatar": "lila.png" },
+  "coder":      { "title": "Coder",       "model": "claude-sonnet-4-6", "defaultAvatar": "cody.png" },
+  "qa":         { "title": "QA / Tester", "model": "claude-haiku-4-5",  "defaultAvatar": "quinn.png" },
+  "marketer":   { "title": "Marketer",    "model": "claude-sonnet-4-6", "defaultAvatar": "maya.png" },
+  "strategist": { "title": "Strategist",  "model": "claude-opus-4-8",   "defaultAvatar": "stacey.png" }
+}

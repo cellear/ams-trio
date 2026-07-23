@@ -1,29 +1,32 @@
 {
-  "_comment": "projectRoot is the shared working directory (cwd) all avatars operate in — their 'home PWD of the entire project'. Point it at a real project you want the trio to work on. With permissionMode 'acceptEdits', agents WILL create and modify real files here, so default to a scratch workspace until you're ready.",
-  "projectRoot": "./workspace",
+  "_comment": "AMS Trio configuration. See README for details.",
+  "_projectRoot": "The shared working directory (cwd) all avatars operate in — their 'home PWD of the entire project'. Relative paths are resolved against the ams-trio folder. Override at launch with --project=<path> or AMS_TRIO_PROJECT_ROOT. With permissionMode 'acceptEdits' the agents WILL create/modify real files here, so default to a scratch dir until ready.",
+  "projectRoot": ".workspace",
   "port": 3000,
   "permissionMode": "acceptEdits",
+  "_avatars": "Your team. Each avatar: id (stable internal handle — keep it constant even if you rename), name (display name — yours to choose), role (a key from roles.json: librarian | coder | qa | marketer | strategist), accent (hex color), avatar (image filename from assets/avatars/), and optional model (overrides the role's default).",
   "avatars": [
     {
-      "id": "lila",
+      "id": "a1",
       "name": "Lila",
-      "role": "Librarian",
-      "model": "claude-opus-4-8",
-      "accent": "#6D5BD0"
+      "role": "librarian",
+      "accent": "#6d5bd0",
+      "avatar": "lila.png"
     },
     {
-      "id": "cody",
+      "id": "a2",
       "name": "Cody",
-      "role": "Coder",
-      "model": "claude-sonnet-4-6",
-      "accent": "#059669"
+      "role": "coder",
+      "accent": "#059669",
+      "avatar": "cody.png"
     },
     {
-      "id": "quinn",
+      "id": "a3",
       "name": "Quinn",
-      "role": "QA / Tester",
-      "model": "claude-haiku-4-5",
-      "accent": "#2563EB"
+      "role": "qa",
+      "accent": "#2563eb",
+      "avatar": "quinn.png"
     }
-  ]
+  ],
+  "setupComplete": true
 }
